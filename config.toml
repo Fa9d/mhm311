@@ -1,0 +1,10 @@
+﻿[donnees]
+csv_brut = "C:/Projets/MHM_311/donnees/requetes_311.csv"
+parquet = "data/interim/requetes311.parquet"
+
+[analyse]
+arrondissement = "Mercier"
+
+[sortie]
+processed = "data/processed"
+livrables = "output"

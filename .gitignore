@@ -1,0 +1,21 @@
+﻿# Donnees - jamais versionnees
+data/**/*.csv
+data/raw/
+data/interim/
+donnees/
+*.parquet
+
+# Livrables generes
+output/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Editeur
+.vscode/
+.DS_Store
+
+# Telechargements partiels
+*.part
