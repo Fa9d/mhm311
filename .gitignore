@@ -19,3 +19,9 @@ __pycache__/
 
 # Telechargements partiels
 *.part
+CARTO_KEY
+
+src/mhm311/patch_*.py
+src/mhm311/cle_carto.py
+output/
+data/externe/
