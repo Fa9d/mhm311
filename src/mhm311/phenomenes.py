@@ -5,6 +5,7 @@ OUT = Path(r"C:\Dev\mhm311\output")
 df = pd.read_parquet(r"C:\Dev\mhm311\data\processed\requetes311.parquet",
                      columns=["ACTI_NOM","ARRONDISSEMENT","LOC_LAT","LOC_LONG"])
 df["ACTI_NOM"] = df.ACTI_NOM.fillna("(non classe)")
+df = df[df.ARRONDISSEMENT.notna()].copy()
 mhm = df.ARRONDISSEMENT.fillna("").str.contains("Mercier", case=False)
 d = df[mhm].copy()
 d["LAT"] = pd.to_numeric(d.LOC_LAT, errors="coerce")
@@ -23,7 +24,7 @@ CATEGORIES = {
 
 from datetime import date
 EXTRACTION = date.today().isoformat()
-PERIODE = "a preciser"
+PERIODE = "2022-01-01 au 2026-12-11"
 
 tot_mtl, tot_mhm = len(df), int(mhm.sum())
 gen = []
@@ -65,3 +66,4 @@ print("\n=== Verification des totaux ===")
 for nom in CATEGORIES:
     print(f"  {nom}: {int(table[nom].sum())}")
 print("  Total affecte:", int(table.total.sum()))
+
