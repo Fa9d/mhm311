@@ -25,3 +25,11 @@ src/mhm311/patch_*.py
 src/mhm311/cle_carto.py
 output/
 data/externe/
+
+*.bak
+patch_*.py
+
+presentation/mhm311_outil_cartes.html
+
+export_mhm.csv
+output/*.csv
