@@ -21,15 +21,24 @@ CATEGORIES = {
  "Occupation de l espace public": ["Occupation du domaine public"],
 }
 
+from datetime import date
+EXTRACTION = date.today().isoformat()
+PERIODE = "a preciser"
+
 tot_mtl, tot_mhm = len(df), int(mhm.sum())
 gen = []
 for nom, labels in CATEGORIES.items():
     n_mhm = int(d.ACTI_NOM.isin(labels).sum())
     n_mtl = int(df.ACTI_NOM.isin(labels).sum())
+    part_mhm = n_mhm / tot_mhm if tot_mhm else np.nan
+    part_mtl = n_mtl / tot_mtl if tot_mtl else np.nan
+    indice = part_mhm / part_mtl if part_mtl else np.nan
     gen.append({"phenomene": nom, "n_mhm": n_mhm, "n_mtl": n_mtl,
-                "lq": (n_mhm/tot_mhm)/(n_mtl/tot_mtl) if n_mtl else np.nan})
-gen = pd.DataFrame(gen).sort_values("lq", ascending=False)
-gen.round(2).to_csv(OUT / "phenomenes_general.csv", index=False)
+                "part_mhm": part_mhm, "part_mtl": part_mtl,
+                "indice_composition": indice,
+                "periode": PERIODE, "extraction": EXTRACTION})
+gen = pd.DataFrame(gen).sort_values("indice_composition", ascending=False)
+gen.round({"part_mhm": 4, "part_mtl": 4, "indice_composition": 2}).to_csv(OUT / "phenomenes_general.csv", index=False)
 print("\n=== MHM vs Montreal ===")
 print(gen.round(2).to_string(index=False))
 
